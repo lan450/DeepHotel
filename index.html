@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b222b">
+<title>珀拉戈斯 · 深海酒店</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="lobby.webp" as="image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b222b;color:#fff6e3;font:15px/1.6 system-ui,sans-serif}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}
+canvas{display:block;outline:none;touch-action:none}
+main{overflow:auto;isolation:isolate;background:linear-gradient(180deg,#03141b80,#03141b26 40%,#041419ea 86%,#041419),url(lobby.webp) center 42%/cover}
+section{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(env(safe-area-inset-top),6vh) 16px max(env(safe-area-inset-bottom),3vh);gap:32px}
+header{text-shadow:0 2px 14px #000;background:radial-gradient(ellipse,#07131ad9,transparent 72%);padding:42px 0;width:100%;margin-top:6vh}
+h1,header p{margin:0;font-weight:400;font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.35}
+h1{font-size:clamp(36px,8.5vw,70px);letter-spacing:.2em;text-indent:.2em}
+header p{font:clamp(12px,2vw,16px) Georgia,serif;color:#f7dba6;letter-spacing:.4em;text-indent:.4em;margin-bottom:15px}
+footer{width:min(100%,460px)}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled{cursor:progress}
+#enter{border:1px solid #ffe4ad;border-radius:4px;letter-spacing:.25em;text-indent:.25em;font-weight:600;font-size:17px;min-width:min(244px,100%);padding:13px 28px;color:#13262c;background:#eed3a2}
+#window{display:block;margin:2px auto;color:#ffedc6;font-size:15px}#enter:hover{background:#ffe8bb}
+#save{font-size:13px;color:#efd5ac;text-decoration:underline;text-underline-offset:4px}
+#status{margin:8px 0 0;min-height:1.6em;font-size:14px}
+progress{width:230px;max-width:100%;height:6px;accent-color:#efd5ac}
+#help{margin:0;font-size:14px}
+.touch{display:none}
+@media(any-pointer:coarse){.touch{display:inline}.keys{display:none}}
+@media(max-height:560px){header{margin:0;padding:0}section{gap:18px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}h1{font-size:36px}header p{margin-bottom:4px}#enter{padding:9px 24px}}
+</style>
+<script defer src="config.js"></script>
+<script defer src="hotel.js"></script>
+<script defer src="portal.js"></script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="深海酒店大堂"></canvas>
+<main id="cover">
+<section>
+<header><p lang="en">THE PELAGOS</p><h1>深海酒店</h1></header>
+<footer>
+<button id="enter" disabled>进入大堂</button>
+<button id="window">直接坐到窗边</button>
+<p id="status" role="status" aria-live="polite"></p>
+<progress id="load" hidden aria-label="下载进度"></progress>
+<p id="help"><span class="touch">左侧滑动行走 · 右侧滑动环顾<br>靠近座位或物品后轻触操作按钮</span><span class="keys">WASD 行走 · 鼠标环顾 · E 坐下或起身<br>F 取放饮品 · G 喝一口 · R 归还 · M 静音</span></p>
+<button id="save" hidden>保存到本机，供离线使用</button>
+<noscript>请开启 JavaScript 后进入大堂。</noscript>
+</footer>
+</section>
+</main>
+</body>
+</html>
