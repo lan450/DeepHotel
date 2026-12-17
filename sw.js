@@ -1,7 +1,7 @@
 'use strict';
 // Change this version on each release. Only explicit user requests write Cache Storage.
 const key='pelagos:'+self.registration.scope+':';
-const version=key+'c75a4131c01dc6';
+const version=key+'6526b24be38981';
 const files=['index.html','portal.js','config.js','hotel.js','hotel.wasm','hotel.pck',
  'hotel.audio.worklet.js','hotel.audio.position.worklet.js','lobby.webp',
  'manifest.webmanifest','icon-192.png','icon-512.png'];
