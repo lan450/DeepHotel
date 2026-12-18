@@ -7,6 +7,57 @@
  const options={executable:'hotel',mainPack:'hotel.pck',...config,canvas,canvasResizePolicy:0};
  const touch=matchMedia('(any-pointer:coarse)').matches;
  if(!document.createElement('canvas').getContext('webgl2')){status.textContent='请使用支持 WebGL 2 的浏览器，或在安卓设备上安装应用。';enter.hidden=true;byId('window').remove();return;}
+ const screenButton=byId('fullscreen'), note=byId('screenNote');
+ const root=document.documentElement;
+ const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ let hud=null, noteTimer;
+ function positionButton(){
+  if(!cover.hidden||!hud)return;
+  screenButton.hidden=hud.resting;
+  const box=canvas.getBoundingClientRect();
+  const scale=box.width/canvas.width;
+  const x=box.right-hud.right*scale;
+  const y=box.top+hud.top*box.height/canvas.height;
+  screenButton.style.right=Math.max(6,innerWidth-x-22)+'px';
+  screenButton.style.top=Math.max(4,y-22)+'px';
+ }
+ window.pelagosHUD=(right,top,resting)=>{
+  hud={right,top,resting};
+  positionButton();
+ };
+ function syncScreen(){
+  const active=isFull();
+  screenButton.setAttribute('aria-pressed',String(active));
+  screenButton.title=active?'退出全屏':'进入全屏';
+  screenButton.setAttribute('aria-label',screenButton.title);
+  requestAnimationFrame(()=>{resize();positionButton()});
+ }
+ function guide(text){
+  note.textContent=text;
+  note.hidden=false;
+  clearTimeout(noteTimer);
+  noteTimer=setTimeout(()=>{note.hidden=true},4500);
+ }
+ screenButton.addEventListener('click',async()=>{
+  note.hidden=true;
+  try{
+   if(isFull()){
+    await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+   }else if(document.fullscreenEnabled && root.requestFullscreen){
+    await root.requestFullscreen({navigationUI:'hide'});
+   }else if(document.webkitFullscreenEnabled && root.webkitRequestFullscreen){
+    await root.webkitRequestFullscreen();
+   }else{
+    guide('此浏览器不支持全屏。可从浏览器菜单添加到主屏幕，再从图标打开。');
+   }
+  }catch{
+   guide('浏览器未允许全屏，请在系统浏览器中打开后重试。');
+  }
+  syncScreen();
+  if(cover.hidden)canvas.focus({preventScroll:true});
+ });
+ for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,syncScreen);
+ syncScreen();
  function resize(){
   const width=canvas.clientWidth, height=canvas.clientHeight;
   if(!width || !height)return;
@@ -14,6 +65,7 @@
   const w=Math.round(width*scale), h=Math.round(height*scale);
   if(canvas.width!==w)canvas.width=w;
   if(canvas.height!==h)canvas.height=h;
+  positionButton();
  }
  resize();
  window.addEventListener('resize',resize);
@@ -50,6 +102,7 @@
    });
    resize();
    cover.hidden=true;
+   positionButton();
    canvas.focus();
   }catch(error){
    console.error(error);

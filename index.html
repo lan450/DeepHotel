@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b222b;color:#fff6e3;font:15px/1.6 system-ui,sans-serif}
-canvas,main{position:fixed;inset:0;width:100%;height:100%}
+canvas,main{position:fixed;inset:0;width:100%;height:100%;height:100dvh}
 canvas{display:block;outline:none;touch-action:none}
 main{overflow:auto;isolation:isolate;background:linear-gradient(180deg,#03141b80,#03141b26 40%,#041419ea 86%,#041419),url(lobby.webp) center 42%/cover}
 section{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(env(safe-area-inset-top),6vh) 16px max(env(safe-area-inset-bottom),3vh);gap:32px}
@@ -33,6 +33,11 @@ progress{width:230px;max-width:100%;height:6px;accent-color:#efd5ac}
 .touch{display:none}
 @media(any-pointer:coarse){.touch{display:inline}.keys{display:none}}
 @media(max-height:560px){header{margin:0;padding:0}section{gap:18px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}h1{font-size:36px}header p{margin-bottom:4px}#enter{padding:9px 24px}}
+#fullscreen{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:5;width:44px;padding:0;line-height:0;touch-action:manipulation}
+#fullscreen svg{width:36px;height:36px;padding:8px;border-radius:50%;border:1px solid #f4daae8a;background:#111c22bf;color:#fff2d9}
+#fullscreen:active svg{background:#91764e}
+#fullscreen[aria-pressed=true] .expand,#fullscreen[aria-pressed=false] .shrink{display:none}
+#screenNote{position:fixed;z-index:6;left:50%;top:max(66px,calc(env(safe-area-inset-top) + 58px));transform:translateX(-50%);width:max-content;max-width:85vw;padding:10px 16px;border-radius:10px;background:#101b22ec;pointer-events:none}
 </style>
 <script defer src="config.js"></script>
 <script defer src="hotel.js"></script>
@@ -54,5 +59,11 @@ progress{width:230px;max-width:100%;height:6px;accent-color:#efd5ac}
 </footer>
 </section>
 </main>
+<button type="button" id="fullscreen" aria-label="进入全屏" title="进入全屏" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path class="expand" d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/>
+<path class="shrink" d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/>
+</svg></button>
+<div hidden id="screenNote" role="status"></div>
 </body>
 </html>
